@@ -2,18 +2,18 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ModelOpen Workspace</title>
-<meta name="description" content="Build and debug Fortran, C++, Python and Go programs. Test Qt widgets and run MPI jobs on a paired computer or SSH host.">
-<link rel="icon" type="image/png" href="https://mcp.modelopen.org/CC-Local.png">
+<meta name="description" content="Review a shared project, build and debug single files in WSL or over SSH, and run Windows C and C++ programs from a paired PC.">
+<link rel="icon" type="image/x-icon" href="https://mcp.modelopen.org/favicon.ico">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#132b27;font:17px/1.6 system-ui,sans-serif}a{color:#0a6158;text-underline-offset:4px}a:focus-visible{outline:3px solid #ce6405;outline-offset:5px}main,header,footer{width:min(1050px,90%);margin:auto}header,nav,footer,.brand{display:flex;align-items:center;gap:20px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:23px 0;font-size:15px}header{border-bottom:1px solid #cdd9d3}.brand{gap:10px;font-size:20px;font-weight:700;letter-spacing:-.6px}.brand img{width:36px;height:36px}nav a,footer a{text-decoration:none}a:hover{text-decoration:underline}.hero,.steps{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center}.hero{padding:clamp(42px,7vw,85px) 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(56px,7.5vw,90px);line-height:1.07;letter-spacing:-.065em;font-weight:680}h2{font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.04em;margin-bottom:16px}h3{font-size:18px}.intro{font-size:clamp(19px,2vw,23px);line-height:1.48;color:#34534c;margin:20px 0 28px}.lead{font:600 12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#40695c;margin-bottom:14px}.button{display:inline-block;color:white;background:#0a6054;border-radius:8px;padding:11px 19px;text-decoration:none;font-weight:600}.button:hover{background:#124238;text-decoration:none}.terminal{color:#dfeae4;background:#122c29;border-radius:16px;padding:26px;font:15px/1.8 ui-monospace,monospace;box-shadow:0 10px 30px #0b2b2312;min-width:0}.terminal b{color:#a9ebc9;font-weight:500}.terminal span{display:block;color:#ffc49c}.terminal pre{margin:18px 0 8px;white-space:pre-wrap;font:inherit}.spec{font-size:14px;color:#4d665e;margin-top:18px}.steps,.safety{padding:42px 0;border-top:1px solid #cdd9d3}.steps{align-items:start}.steps ol{margin:0;padding-left:24px}.steps li+li{margin-top:15px}.steps li::marker{color:#0a6054;font-weight:bold}code{display:block;padding:12px;border:1px solid #c6d6cb;background:#edf3ec;overflow-wrap:anywhere;border-radius:7px;font-size:15px;user-select:all}.safety{max-width:100%}.safety p{max-width:83ch}.safety>a{display:inline-block;margin:18px 18px 0 0}footer{border-top:1px solid #cdd9d3}a{overflow-wrap:anywhere}@media(max-width:780px){.hero,.steps{display:block}.terminal,.steps ol{margin-top:30px}nav{gap:13px}header{gap:12px}.terminal{font-size:13px;padding:18px}.steps,.safety{padding:32px 0}body{font-size:16px}}
 h1{font-size:clamp(38px,6.4vw,78px)}.hero>div,.steps>div{min-width:0}.hero,.steps{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}@media(max-width:480px){nav{gap:10px 16px}header{font-size:14px}footer{gap:10px}}
 </style></head>
 <body>
-<header><div class="brand"><img alt="" src="https://mcp.modelopen.org/CC-Local.png">ModelOpen</div>
+<header><div class="brand"><img alt="" src="https://mcp.modelopen.org/favicon.ico">ModelOpen</div>
 <nav><a href="https://mcp.modelopen.org/devices">Manage devices</a><a href="https://mcp.modelopen.org/guide/en">Setup guide</a><a href="https://mcp.modelopen.org/privacy">Privacy</a><a href="mailto:support@modelopen.org">Support</a></nav></header>
 <main>
 <section class="hero"><div><p class="lead">Community edition · Remote development</p><h1>ModelOpen<br>Workspace</h1>
-<p class="intro">Build and debug Fortran, C++, Python and Go programs. Test Qt widgets and run MPI jobs on a paired computer or SSH host.</p>
+<p class="intro">Review a shared project, build and debug single files in WSL or over SSH, and run Windows C and C++ programs from a paired PC.</p>
 <a class="button" href="https://mcp.modelopen.org/guide/en">Connect a project →</a>
 <p class="spec">Requires a CC account and CC for Windows. Version 1.11.17 brings the pairing choices into one window.</p></div>
 <div class="terminal"><b>Example · sample.c</b><pre>#include &lt;stdio.h&gt;
@@ -21,12 +21,12 @@ int main(void) {
     puts("42");
     return 0;
 }</pre><span>$ cc sample.c -o sample</span><span>$ ./sample</span>42</div></section>
-<section class="steps"><div><h2>Start with a sample.</h2><p>Use this address for the remote MCP connector.</p><p class="spec"><code>https://mcp.modelopen.org/mcp</code></p></div>
+<section class="steps"><div><h2>Try a sample project</h2><p>Use this address to connect. Then <a href="https://mcp.modelopen.org/guide/en#verify">verify the setup</a> with a small program.</p><p class="spec"><code>https://mcp.modelopen.org/mcp</code></p></div>
 <ol><li><h3>Choose a workspace</h3>Sign in to CC on Windows. Select a local project or an SSH host and review the permissions.</li>
 <li><h3>Pair your app</h3>Start pairing in CC. Add the server in your app using OAuth with automatic client registration. Sign in with the same CC account. Check the app, workspace and access in CC, then confirm once. Keep CC online.</li>
 <li><h3>Check the result</h3>Check the workspace status in your app. Use the sample in the guide to review a file before requesting any changes.</li></ol></section>
 <section class="safety"><h2>What can the connector access?</h2>
-<p>ModelOpen relays tool requests and results between the connected app and your client. SSH connections start on your computer. New pairings start with read access. Editing, project tasks and Windows app control are separate choices. The PC must also share the requested resources. Full execution can affect files outside the working directory and may run without a prompt for each action. Desktop control can interact with other windows. Use a dedicated account with limited permissions for testing.</p>
-<p>In <a href="https://mcp.modelopen.org/devices">Manage devices</a>, switch an app to read-only or revoke it. Check running jobs separately. Reconnect to request additional permissions.</p><a href="https://mcp.modelopen.org/privacy">How we handle data</a><a href="mailto:privacy@modelopen.org">Privacy requests</a></section>
+<p>ModelOpen relays tool requests and results between the connected app and your client. SSH connections start on your computer. New pairings start with read access. Editing, project tasks and Windows app control are separate choices. The PC must also share the requested resources. Task access also allows shell commands. They can change files outside the project even when text editing is off. Individual actions may run without another prompt. Desktop control can interact with other windows. Use a dedicated account with limited permissions for testing.</p>
+<p>In <a href="https://mcp.modelopen.org/devices">Manage devices</a>, switch an app to read-only or revoke it. Check running jobs separately. Pair again to request additional permissions.</p><a href="https://mcp.modelopen.org/privacy">How we handle data</a><a href="mailto:privacy@modelopen.org">Privacy requests</a></section>
 </main>
 <footer><strong>ModelOpen Workspace</strong><a href="mailto:support@modelopen.org">support@modelopen.org</a></footer></body></html>

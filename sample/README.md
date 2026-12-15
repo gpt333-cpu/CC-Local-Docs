@@ -1,6 +1,8 @@
 # Sample project
 
-This program prints the number 42 followed by a newline.
+Start with [sample.c](sample.c) for read-only review. It prints 42 followed by a newline. The other seven files are single-source debugging examples. Each program computes the same value.
+
+Use a disposable copy with an explicit project folder. For WSL, make sure the selected Linux runtime can read the source. For SSH, put the example in the shared working folder on the Linux host.
 
 ## Try the connector
 
@@ -35,3 +37,7 @@ The samples calculate 42. For MPI, check both ranks. Use the following first bre
 | qt | [sumqt.cpp](sumqt.cpp) | 8 |
 | mpi_cpp | [ranks.cpp](ranks.cpp) | 8 |
 | mpi_fortran | [ranks.f90](ranks.f90) | 8 |
+
+For [sum.f90](sum.f90), select Fortran and stop at line 5 before printing. Expect a local value of 42 for `answer`, output 42 and exit code 0. For either MPI example, start two ranks. Check for `rank 0 answer 42` and `rank 1 answer 42` in either order. The Qt example uses an offscreen widget.
+
+See the [setup guide](https://mcp.modelopen.org/guide/en#verify) for permissions, toolchains and troubleshooting.

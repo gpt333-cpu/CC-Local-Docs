@@ -2,6 +2,19 @@
 
 Check the pairing with `workspace_status` and inspect the active project with `list_folders`. The available tools depend on what you granted to this app and what the CC client shares. If you change access, refresh the tool list. An offline device with an account pairing exposes only its status. Each operation checks access again before dispatch.
 
+## Permission map
+
+Both the pairing and the PC must allow an operation. The counts below assume an online PC with a shared project and all supported features available.
+
+| Grant | What it adds |
+| --- | --- |
+| Read access, on by default | Status and four local browsing tools |
+| Text editing | One tool for creating or replacing files in writable folders |
+| Project tasks | Compiler discovery, single-source jobs, native compilation, executable launch, shell commands and task status |
+| Windows app control | Application lookup, launch, document opening, window control and task status |
+
+Task status serves both task and desktop grants. With all grants there are 16 distinct tools. A paired device that goes offline exposes only status. A new pairing is required to add permissions. Reduce or revoke access in [Manage devices](https://mcp.modelopen.org/devices).
+
 ## Shared files
 
 | Tool | Purpose | Changes state |
@@ -24,7 +37,7 @@ Check the pairing with `workspace_status` and inspect the active project with `l
 | `request_local_task` | Run a user-requested command in a shared Windows, WSL or SSH project. Use the matching folder ID and runtime. | Yes |
 | `local_task_status` | Look up a submitted task by ID. Available for supported project tasks and desktop requests. | No |
 
-Direct tasks use the selected account's privileges and may run without individual confirmations. A program can read, write or contact resources outside the project. There is no standalone script tool on this endpoint.
+The task grant permits shell commands as well as the four named source operations. Direct tasks use the selected account’s privileges and may run without individual confirmations. A program can read, write or contact resources outside the project. Turning off text editing does not restrict the file access of a running process.
 
 ## Windows applications
 
@@ -36,6 +49,10 @@ Direct tasks use the selected account's privileges and may run without individua
 | `control_window` | List or inspect windows and interact with controls, text and buttons. This tool can change application state. | Yes |
 
 Only use desktop control on a computer you trust. Windows can show private information outside your project. Commands and application actions may change files even if the text editing tool is off. Folder-scoped file permissions cannot confine a terminal process.
+
+## Choosing a working directory
+
+Use an explicit Windows project folder for a local example you plan to run in WSL. Direct WSL tasks with the default home setting start in the Linux home directory. File reads use the Windows share. An SSH task uses the selected remote working directory. Place your test files there before running the task.
 
 ## Troubleshooting
 
